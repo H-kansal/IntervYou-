@@ -1,5 +1,4 @@
-FROM node:18-slim
-
+FROM node:22-slim
 
 RUN apt-get update && apt-get install -y \
     chromium \
@@ -13,19 +12,15 @@ RUN apt-get update && apt-get install -y \
 
 WORKDIR /app
 
-
 COPY package*.json ./
 
-
-RUN npm ci --only=production
-
+RUN npm ci --omit=dev
 
 COPY . .
 
-
 EXPOSE 3000
 
-
-ENV PUPPETEER_SKIP_CHROMIUM_DOWNLOAD=false
+ENV PUPPETEER_SKIP_DOWNLOAD=true
+ENV PUPPETEER_EXECUTABLE_PATH=/usr/bin/chromium
 
 CMD ["node", "server.js"]
